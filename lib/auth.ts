@@ -39,7 +39,10 @@ export const {
       return session;
     },
     authorized({ auth: session }) {
-      return !!session;
+      // Require a user, not just a truthy session: on a server-config error
+      // Auth.js can surface an error object here, and an existence check
+      // would then let every request through (fail open).
+      return !!session?.user;
     },
   },
 });
